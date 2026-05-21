@@ -7,30 +7,52 @@
 
 .dashboard-page {
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at top left, #eff6ff 0%, #eef2ff 100%);
   padding: 2rem;
+  background: radial-gradient(circle at top left, #eff6ff 0%, #eef2ff 100%);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.dashboard-page--tickets {
+  align-items: start;
 }
 
 .dashboard-card {
-  width: min(540px, 100%);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
   background: var(--card);
   border-radius: 1rem;
   box-shadow: 0 24px 80px rgba(15, 23, 42, 0.12);
-  padding: 2.5rem;
-  text-align: center;
+  padding: 2rem;
+}
+
+.dashboard-card--hero {
+  max-width: 1200px;
+}
+
+.dashboard-card__label {
+  margin: 0 0 0.75rem;
+  color: #2563eb;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
 }
 
 .dashboard-card h1 {
-  margin-bottom: 1rem;
+  margin: 0;
   color: var(--text);
+  font-size: clamp(2rem, 2.5vw, 2.75rem);
 }
 
 .dashboard-card p {
   color: #475569;
-  margin-bottom: 1.75rem;
+  margin: 1rem 0 0;
+  max-width: 680px;
+  line-height: 1.75;
 }
 
 .dashboard-card button {
@@ -41,4 +63,16 @@
   color: #ffffff;
   font-size: 1rem;
   cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .dashboard-card {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .dashboard-card button {
+    justify-self: start;
+  }
 }

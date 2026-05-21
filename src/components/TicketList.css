@@ -1,0 +1,131 @@
+.ticket-list {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.ticket-list__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ticket-list__header h2 {
+  margin: 0;
+  font-size: 1.85rem;
+  color: #111827;
+}
+
+.ticket-list__subtitle {
+  margin: 0.5rem 0 0;
+  color: #475569;
+  max-width: 640px;
+}
+
+.ticket-list__stats {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  color: #334155;
+}
+
+.ticket-list__filters {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.ticket-list__filters label {
+  display: grid;
+  gap: 0.5rem;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+.ticket-list__filters select,
+.ticket-list__filters input {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.85rem;
+  border: 1px solid #cbd5e1;
+  padding: 0.9rem 1rem;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.ticket-list__search input {
+  min-width: 0;
+}
+
+.ticket-list__state {
+  padding: 1.25rem 1.5rem;
+  border-radius: 1rem;
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.ticket-list__state--error {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.ticket-list__state button {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border: none;
+  border-radius: 0.75rem;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.ticket-table-wrapper {
+  overflow-x: auto;
+  border-radius: 1rem;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+.ticket-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.ticket-table th,
+.ticket-table td {
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.ticket-table th {
+  color: #0f172a;
+  font-weight: 600;
+  background: #f8fafc;
+}
+
+.ticket-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.ticket-table td {
+  color: #334155;
+}
+
+@media (max-width: 768px) {
+  .ticket-list__header {
+    align-items: flex-start;
+  }
+
+  .ticket-table th,
+  .ticket-table td {
+    white-space: nowrap;
+  }
+}
