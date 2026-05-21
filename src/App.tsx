@@ -1,19 +1,19 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
-import Dashboard from './pages/Dashboard'
-import Login from './pages/Login'
-import ProtectedRoute from './components/ProtectedRoute'
+import DashboardPage from './pages/DashboardPage'
+import LoginPage from './pages/LoginPage'
+import PrivateRoute from './components/PrivateRoute'
 import './App.css'
 
 function App() {
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
+      <Route path="/login" element={<LoginPage />} />
       <Route
         path="/"
         element={
-          <ProtectedRoute>
-            <Dashboard />
-          </ProtectedRoute>
+          <PrivateRoute>
+            <DashboardPage />
+          </PrivateRoute>
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />

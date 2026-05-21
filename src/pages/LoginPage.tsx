@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { isAuthenticated, loginRequest, setToken } from '../auth'
+import { useAuth } from '../context/AuthContext'
 import './Login.css'
 
-function Login() {
+export default function LoginPage() {
+  const { isAuthenticated, login } = useAuth()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -12,10 +13,10 @@ function Login() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    if (isAuthenticated()) {
-      navigate('/')
+    if (isAuthenticated) {
+      navigate('/', { replace: true })
     }
-  }, [navigate])
+  }, [isAuthenticated, navigate])
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -23,11 +24,10 @@ function Login() {
     setLoading(true)
 
     try {
-      const data = await loginRequest(username, password)
-      setToken(data.token)
+      await login(username, password)
       navigate('/', { replace: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error de login')
+      setError(err instanceof Error ? err.message : 'Error de autenticación')
     } finally {
       setLoading(false)
     }
@@ -44,7 +44,7 @@ function Login() {
             <input
               type="text"
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={(event) => setUsername(event.target.value)}
               required
               autoComplete="username"
             />
@@ -55,7 +55,7 @@ function Login() {
             <input
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(event) => setPassword(event.target.value)}
               required
               autoComplete="current-password"
             />
@@ -71,5 +71,3 @@ function Login() {
     </main>
   )
 }
-
-export default Login

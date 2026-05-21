@@ -1,24 +1,23 @@
 import { useNavigate } from 'react-router-dom'
-import { clearToken } from '../auth'
+import { useAuth } from '../context/AuthContext'
 import './Dashboard.css'
 
-function Dashboard() {
+export default function DashboardPage() {
+  const { logout, user } = useAuth()
   const navigate = useNavigate()
 
   const handleLogout = () => {
-    clearToken()
+    logout()
     navigate('/login', { replace: true })
   }
 
   return (
     <main className="dashboard-page">
       <section className="dashboard-card">
-        <h1>Bienvenido al backend de tickets</h1>
+        <h1>Bienvenido{user ? `, ${user}` : ''}</h1>
         <p>Ya estás autenticado y puedes usar los endpoints protegidos.</p>
         <button onClick={handleLogout}>Cerrar sesión</button>
       </section>
     </main>
   )
 }
-
-export default Dashboard
